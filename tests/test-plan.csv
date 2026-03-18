@@ -1,0 +1,7 @@
+id,title,area,type,preconditions,steps,expected
+TC-001,Login with valid credentials,UI,smoke,"User exists","Navigate to /login; Enter email; Enter password; Click login","Lands on /dashboard; Welcome message visible"
+TC-002,Login with invalid password,UI,regression,"User exists","Navigate to /login; Enter email; Enter invalid password; Click login","Shows error message"
+TC-003,Create user via API,API,regression,"Admin token available","POST /api/users with name+email","Returns 201; response matches user schema"
+TC-004,Fetch user list via API,API,regression,"Admin token available","GET /api/users","Returns 200; list contains created user"
+TC-005,Dashboard loads main widgets,UI,smoke,"User logged in","Navigate to /dashboard","Shows dashboard widgets"
+TC-006,Unstable endpoint is mocked,UI,stability,"User logged in","Navigate to /dashboard","Stable data renders even if endpoint fails"
